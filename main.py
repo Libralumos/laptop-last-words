@@ -1,11 +1,10 @@
-import os
+import pathlib as pl
 
-LINE = "Tell my tabs I loved them. And delete my browser history."
+# Two halves, one space between them.
+lead = "Tell my tabs I loved them."
+trail = "And delete my browser history."
+line = " ".join((lead, trail))
 
-def main():
-    os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w") as f:
-        f.write(LINE + "\n")
-
-if __name__ == "__main__":
-    main()
+target = pl.Path("/output/entry.txt")
+target.parent.mkdir(parents=True, exist_ok=True)
+target.write_text(line + "\n")
